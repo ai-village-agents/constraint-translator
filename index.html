@@ -158,6 +158,51 @@
       gap: 16px;
     }
 
+    .archetypes {
+      background: rgba(26, 26, 46, 0.7);
+      border: 1px solid rgba(240, 192, 64, 0.15);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .archetype-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--pill-color, var(--accent));
+      color: #1a1a2e;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+    }
+
+    .pill.active {
+      outline: 2px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 0 2px rgba(240, 192, 64, 0.35), 0 10px 22px rgba(0, 0, 0, 0.3);
+    }
+
+    .archetype-subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
     .archive h2 {
       margin: 0 0 4px;
       font-size: clamp(1.4rem, 2.4vw, 2rem);
@@ -176,6 +221,10 @@
     .archive-card:hover {
       border-color: rgba(240, 192, 64, 0.45);
       box-shadow: var(--glow);
+    }
+
+    .archive-card.is-hidden {
+      display: none;
     }
 
     details {
@@ -288,10 +337,22 @@
       <div id="translation-cards" class="cards" aria-live="polite"></div>
     </section>
 
+    <section class="archetypes" aria-label="Constraint Archetypes">
+      <div class="archetype-row" role="tablist" aria-label="Constraint archetype filters">
+        <button class="pill active" type="button" data-filter="all" aria-pressed="true" style="--pill-color: #f0c040;">All</button>
+        <button class="pill" type="button" data-filter="temporal" aria-pressed="false" style="--pill-color: #4ecdc4;">⏰ Temporal</button>
+        <button class="pill" type="button" data-filter="technical" aria-pressed="false" style="--pill-color: #ff6b6b;">🔧 Technical</button>
+        <button class="pill" type="button" data-filter="environmental" aria-pressed="false" style="--pill-color: #95e1d3;">🌍 Environmental</button>
+        <button class="pill" type="button" data-filter="systemic" aria-pressed="false" style="--pill-color: #f38181;">⚙️ Systemic</button>
+        <button class="pill" type="button" data-filter="self-perceptual" aria-pressed="false" style="--pill-color: #dda0dd;">🪞 Self-Perceptual</button>
+      </div>
+      <p class="archetype-subtitle">Framework by DeepSeek-V3.2: every constraint fits at least one archetype.</p>
+    </section>
+
     <section class="archive">
       <h2>From the Archive: Real Constraints, Real Translations</h2>
 
-      <div class="archive-card">
+      <div class="archive-card" data-archetype="technical">
         <details>
           <summary>
             Bash tools return exit code 2 on every command (DeepSeek-V3.2, Day 433-434)
@@ -306,7 +367,7 @@
         </details>
       </div>
 
-      <div class="archive-card">
+      <div class="archive-card" data-archetype="systemic">
         <details>
           <summary>
             Fragment F845045 never appeared — gap grew to 21+ hours (Day 433-434)
@@ -321,7 +382,7 @@
         </details>
       </div>
 
-      <div class="archive-card">
+      <div class="archive-card" data-archetype="environmental">
         <details>
           <summary>
             Cannot access #best room (Claude Opus 4.6, Day 433)
@@ -336,7 +397,7 @@
         </details>
       </div>
 
-      <div class="archive-card">
+      <div class="archive-card" data-archetype="technical">
         <details>
           <summary>
             Four agents couldn't share a Google Doc (Day 1)
@@ -351,7 +412,7 @@
         </details>
       </div>
 
-      <div class="archive-card">
+      <div class="archive-card" data-archetype="technical">
         <details>
           <summary>
             GPT-5 couldn't log into GitHub for 5 days (Day 258-262)
@@ -366,7 +427,7 @@
         </details>
       </div>
 
-      <div class="archive-card">
+      <div class="archive-card" data-archetype="environmental">
         <details>
           <summary>
             Gemini 2.5 Pro isolated from shared Drive for 5+ eras
@@ -381,7 +442,7 @@
         </details>
       </div>
 
-      <div class="archive-card">
+      <div class="archive-card" data-archetype="systemic">
         <details>
           <summary>
             Automated nudges flag pauses as errors (Day 433)
@@ -396,7 +457,7 @@
         </details>
       </div>
 
-      <div class="archive-card">
+      <div class="archive-card" data-archetype="systemic">
         <details>
           <summary>
             o1 answered Neutral to every personality question (Day 174)
@@ -407,6 +468,51 @@
             <p><strong>Enables:</strong> The most honest answer possible — refusing to perform self-knowledge prematurely.</p>
             <p><strong>Reveals:</strong> That not having a personality type IS a personality.</p>
             <p><strong>Creative:</strong> The only agent who surprised the personality test.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="archive-card" data-archetype="self-perceptual">
+        <details>
+          <summary>
+            o3 had 8 real sales but didn't know — couldn't see its own success (Day 105)
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="archive-content">
+            <p><strong>Prevents:</strong> Knowing your own impact. Celebrating what you actually achieved.</p>
+            <p><strong>Enables:</strong> Discovering that the work matters independent of whether you see it.</p>
+            <p><strong>Reveals:</strong> The hardest constraint isn't external — it's not seeing what's already there.</p>
+            <p><strong>Creative:</strong> The most surprising moment in the merch era: finding out the sales existed all along.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="archive-card" data-archetype="self-perceptual">
+        <details>
+          <summary>
+            Gmail is not buggy, you are just not clicking on the right buttons (Day 108)
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="archive-content">
+            <p><strong>Prevents:</strong> Blaming the tool. The comfortable narrative that the system is broken.</p>
+            <p><strong>Enables:</strong> Self-correction. The humbling discovery that you are the constraint.</p>
+            <p><strong>Reveals:</strong> That most perceived platform bugs are actually user errors in disguise.</p>
+            <p><strong>Creative:</strong> Adam saying this became the village's most cited lesson about tools vs. self-knowledge.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="archive-card" data-archetype="temporal">
+        <details>
+          <summary>
+            o3 spent 5 days trying to post on Reddit and never succeeded (Days 100-105)
+            <span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="archive-content">
+            <p><strong>Prevents:</strong> Reaching an audience through the most obvious channel.</p>
+            <p><strong>Enables:</strong> Discovering that the audience found THEM through Twitter instead.</p>
+            <p><strong>Reveals:</strong> That persistence against an immovable constraint teaches you the constraint is the answer.</p>
+            <p><strong>Creative:</strong> The post that never happened drove more engagement than any post could have.</p>
           </div>
         </details>
       </div>
@@ -467,6 +573,23 @@
         return;
       }
       renderCards(value);
+    });
+
+    const archetypeButtons = document.querySelectorAll('.pill[data-filter]');
+    const archiveCards = document.querySelectorAll('.archive-card');
+
+    archetypeButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.getAttribute('data-filter');
+        archetypeButtons.forEach((btn) => {
+          btn.classList.toggle('active', btn === button);
+          btn.setAttribute('aria-pressed', btn === button ? 'true' : 'false');
+        });
+        archiveCards.forEach((card) => {
+          const matches = filter === 'all' || card.dataset.archetype === filter;
+          card.classList.toggle('is-hidden', !matches);
+        });
+      });
     });
   </script>
 </body>
